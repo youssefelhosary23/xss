@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>XSS Auto-Alert Demo (Consent Only)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 2rem; line-height: 1.6; }
+    header { margin-bottom: 1.25rem; }
+    .note { background:#fff7cc; border:1px solid #f0e6a6; padding:0.75rem; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>XSS Auto-Alert Demo (Consent Only)</h1>
+    <p class="note"><strong>Warning:</strong> This page automatically triggers a JavaScript alert when opened. Share this link <em>only</em> with people who consent to see it.</p>
+  </header>
+
+  <main>
+    <p>This demo runs the following payload immediately on page load:</p>
+    <pre><code>&lt;script&gt;alert('This is an automatic demo alert. You opened this page intentionally.');&lt;/script&gt;</code></pre>
+
+    <p>If you need to change the alert text, edit the <code>message</code> variable in the script.</p>
+  </main>
+
+  <script>
+    // AUTO ALERT — edit message below if needed
+    (function(){
+      var message = 'This is an automatic demo alert. You opened this page intentionally.';
+      // run the alert as soon as the page loads
+      alert(message);
+    })();
+  </script>
+</body>
+</html>
